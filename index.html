@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+img {
+    width: 250px;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    position: relative;
+    height: 120px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: absolute;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    left: 20%;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff4d6d;
+    left: 55%;
+}
+
+.celebrate {
+    animation: pop 0.5s ease forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title">Will you be my Valentine? 💖</h1>
+
+    <!-- Begging Puppy GIF -->
+    <img id="gif" src="https://media1.tenor.com/m/8EcxOsjmoFcAAAAC/begging-dog.gif" alt="Begging dog">
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💘</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const title = document.getElementById("title");
+const gif = document.getElementById("gif");
+
+let noHoverCount = 0;
+
+const noTexts = [
+    "No 🙈",
+    "Are you sure? 🥺",
+    "Really sure?? 😭",
+    "That hurts...",
+    "You don't mean that 😢",
+    "Be nice 😩",
+    "Please??? 🐶"
+];
+
+function moveButton() {
+    const container = document.querySelector(".buttons");
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    noHoverCount++;
+
+    if (noHoverCount < noTexts.length) {
+        noBtn.innerText = noTexts[noHoverCount];
+    }
+
+    if (noHoverCount > 4) {
+        noBtn.style.transform = "scale(0.7)";
+    }
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click", function() {
+    title.innerText = "YAYYYY!!! 💕 I knew you would!!!";
+
+    // Celebration Dog GIF
+    gif.src = "https://media1.tenor.com/m/c_Kr7JA0G0AAAAAd/dog-yump.gif";
+
+    yesBtn.classList.add("celebrate");
+    noBtn.style.display = "none";
+
+    createHearts();
+});
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
